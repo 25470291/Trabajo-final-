@@ -1,0 +1,395 @@
+namespace proyectoavancefina
+{
+    partial class Menu
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Menu));
+            this.barratitulo = new System.Windows.Forms.Panel();
+            this.btnrestaurar = new System.Windows.Forms.PictureBox();
+            this.btnmaximizar = new System.Windows.Forms.PictureBox();
+            this.btnminimizar = new System.Windows.Forms.PictureBox();
+            this.btncerrar = new System.Windows.Forms.PictureBox();
+            this.Menuvertical = new System.Windows.Forms.Panel();
+            this.pservicios = new System.Windows.Forms.Panel();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.btnproductos = new System.Windows.Forms.Button();
+            this.tbninventario = new System.Windows.Forms.Button();
+            this.btncerrarsesion = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnnuevaventa = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panelcontenedor = new System.Windows.Forms.Panel();
+            this.botonsito1 = new proyectoavancefina.botonsito();
+            this.barratitulo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnrestaurar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnmaximizar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnminimizar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btncerrar)).BeginInit();
+            this.Menuvertical.SuspendLayout();
+            this.pservicios.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // barratitulo
+            // 
+            this.barratitulo.BackColor = System.Drawing.Color.Pink;
+            this.barratitulo.Controls.Add(this.btnrestaurar);
+            this.barratitulo.Controls.Add(this.btnmaximizar);
+            this.barratitulo.Controls.Add(this.btnminimizar);
+            this.barratitulo.Controls.Add(this.btncerrar);
+            this.barratitulo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barratitulo.Location = new System.Drawing.Point(0, 0);
+            this.barratitulo.Name = "barratitulo";
+            this.barratitulo.Size = new System.Drawing.Size(1300, 38);
+            this.barratitulo.TabIndex = 0;
+            this.barratitulo.Paint += new System.Windows.Forms.PaintEventHandler(this.barratitulo_Paint);
+            this.barratitulo.MouseDown += new System.Windows.Forms.MouseEventHandler(this.barratitulo_MouseDown);
+            // 
+            // btnrestaurar
+            // 
+            this.btnrestaurar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnrestaurar.Image = ((System.Drawing.Image)(resources.GetObject("btnrestaurar.Image")));
+            this.btnrestaurar.Location = new System.Drawing.Point(1218, 7);
+            this.btnrestaurar.Name = "btnrestaurar";
+            this.btnrestaurar.Size = new System.Drawing.Size(25, 25);
+            this.btnrestaurar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.btnrestaurar.TabIndex = 0;
+            this.btnrestaurar.TabStop = false;
+            this.btnrestaurar.Visible = false;
+            this.btnrestaurar.Click += new System.EventHandler(this.btnrestaurar_Click_1);
+            // 
+            // btnmaximizar
+            // 
+            this.btnmaximizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnmaximizar.Image = ((System.Drawing.Image)(resources.GetObject("btnmaximizar.Image")));
+            this.btnmaximizar.Location = new System.Drawing.Point(1218, 7);
+            this.btnmaximizar.Name = "btnmaximizar";
+            this.btnmaximizar.Size = new System.Drawing.Size(25, 25);
+            this.btnmaximizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.btnmaximizar.TabIndex = 0;
+            this.btnmaximizar.TabStop = false;
+            this.btnmaximizar.Click += new System.EventHandler(this.btnmaximizar_Click);
+            // 
+            // btnminimizar
+            // 
+            this.btnminimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnminimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnminimizar.Image")));
+            this.btnminimizar.Location = new System.Drawing.Point(1166, 7);
+            this.btnminimizar.Name = "btnminimizar";
+            this.btnminimizar.Size = new System.Drawing.Size(25, 25);
+            this.btnminimizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.btnminimizar.TabIndex = 0;
+            this.btnminimizar.TabStop = false;
+            this.btnminimizar.Click += new System.EventHandler(this.btnrestaurar_Click);
+            // 
+            // btncerrar
+            // 
+            this.btncerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btncerrar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btncerrar.Image = ((System.Drawing.Image)(resources.GetObject("btncerrar.Image")));
+            this.btncerrar.Location = new System.Drawing.Point(1267, 7);
+            this.btncerrar.Name = "btncerrar";
+            this.btncerrar.Size = new System.Drawing.Size(25, 25);
+            this.btncerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.btncerrar.TabIndex = 0;
+            this.btncerrar.TabStop = false;
+            this.btncerrar.Click += new System.EventHandler(this.btncerrar_Click);
+            // 
+            // Menuvertical
+            // 
+            this.Menuvertical.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.Menuvertical.Controls.Add(this.pservicios);
+            this.Menuvertical.Controls.Add(this.panel5);
+            this.Menuvertical.Controls.Add(this.button1);
+            this.Menuvertical.Controls.Add(this.panel3);
+            this.Menuvertical.Controls.Add(this.panel4);
+            this.Menuvertical.Controls.Add(this.panel2);
+            this.Menuvertical.Controls.Add(this.btnproductos);
+            this.Menuvertical.Controls.Add(this.tbninventario);
+            this.Menuvertical.Controls.Add(this.btncerrarsesion);
+            this.Menuvertical.Controls.Add(this.panel1);
+            this.Menuvertical.Controls.Add(this.btnnuevaventa);
+            this.Menuvertical.Controls.Add(this.pictureBox1);
+            this.Menuvertical.Dock = System.Windows.Forms.DockStyle.Left;
+            this.Menuvertical.Location = new System.Drawing.Point(0, 38);
+            this.Menuvertical.Name = "Menuvertical";
+            this.Menuvertical.Size = new System.Drawing.Size(220, 612);
+            this.Menuvertical.TabIndex = 1;
+            // 
+            // pservicios
+            // 
+            this.pservicios.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.pservicios.Controls.Add(this.pictureBox3);
+            this.pservicios.Controls.Add(this.botonsito1);
+            this.pservicios.Controls.Add(this.pictureBox2);
+            this.pservicios.Location = new System.Drawing.Point(51, 468);
+            this.pservicios.Name = "pservicios";
+            this.pservicios.Size = new System.Drawing.Size(140, 37);
+            this.pservicios.TabIndex = 8;
+            this.pservicios.Visible = false;
+            // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
+            this.pictureBox3.Location = new System.Drawing.Point(96, 3);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(25, 25);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox3.TabIndex = 5;
+            this.pictureBox3.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Location = new System.Drawing.Point(14, 3);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(25, 25);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 4;
+            this.pictureBox2.TabStop = false;
+            // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.Color.Pink;
+            this.panel5.Location = new System.Drawing.Point(3, 430);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(5, 32);
+            this.panel5.TabIndex = 18;
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Pink;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.Location = new System.Drawing.Point(6, 430);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(214, 32);
+            this.button1.TabIndex = 19;
+            this.button1.Text = "Configuracion";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.Pink;
+            this.panel3.Location = new System.Drawing.Point(0, 308);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(5, 32);
+            this.panel3.TabIndex = 1;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.Pink;
+            this.panel4.Location = new System.Drawing.Point(0, 236);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(5, 32);
+            this.panel4.TabIndex = 1;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.Pink;
+            this.panel2.Location = new System.Drawing.Point(3, 368);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(5, 32);
+            this.panel2.TabIndex = 17;
+            // 
+            // btnproductos
+            // 
+            this.btnproductos.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.btnproductos.FlatAppearance.BorderSize = 0;
+            this.btnproductos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Pink;
+            this.btnproductos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnproductos.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnproductos.Image = ((System.Drawing.Image)(resources.GetObject("btnproductos.Image")));
+            this.btnproductos.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnproductos.Location = new System.Drawing.Point(3, 236);
+            this.btnproductos.Name = "btnproductos";
+            this.btnproductos.Size = new System.Drawing.Size(214, 32);
+            this.btnproductos.TabIndex = 16;
+            this.btnproductos.Text = "Productos";
+            this.btnproductos.UseVisualStyleBackColor = false;
+            this.btnproductos.Click += new System.EventHandler(this.btnproductos_Click);
+            // 
+            // tbninventario
+            // 
+            this.tbninventario.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.tbninventario.FlatAppearance.BorderSize = 0;
+            this.tbninventario.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Pink;
+            this.tbninventario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.tbninventario.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbninventario.Image = ((System.Drawing.Image)(resources.GetObject("tbninventario.Image")));
+            this.tbninventario.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tbninventario.Location = new System.Drawing.Point(3, 308);
+            this.tbninventario.Name = "tbninventario";
+            this.tbninventario.Size = new System.Drawing.Size(214, 32);
+            this.tbninventario.TabIndex = 15;
+            this.tbninventario.Text = "Empleados";
+            this.tbninventario.UseVisualStyleBackColor = false;
+            this.tbninventario.Click += new System.EventHandler(this.tbninventario_Click);
+            // 
+            // btncerrarsesion
+            // 
+            this.btncerrarsesion.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.btncerrarsesion.FlatAppearance.BorderSize = 0;
+            this.btncerrarsesion.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Pink;
+            this.btncerrarsesion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btncerrarsesion.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btncerrarsesion.Image = ((System.Drawing.Image)(resources.GetObject("btncerrarsesion.Image")));
+            this.btncerrarsesion.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btncerrarsesion.Location = new System.Drawing.Point(0, 368);
+            this.btncerrarsesion.Name = "btncerrarsesion";
+            this.btncerrarsesion.Size = new System.Drawing.Size(214, 32);
+            this.btncerrarsesion.TabIndex = 14;
+            this.btncerrarsesion.Text = "Cerrar Sesión";
+            this.btncerrarsesion.UseVisualStyleBackColor = false;
+            this.btncerrarsesion.Click += new System.EventHandler(this.btncerrarsesion_Click);
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.Pink;
+            this.panel1.Location = new System.Drawing.Point(0, 170);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(5, 32);
+            this.panel1.TabIndex = 0;
+            // 
+            // btnnuevaventa
+            // 
+            this.btnnuevaventa.BackColor = System.Drawing.Color.PaleVioletRed;
+            this.btnnuevaventa.FlatAppearance.BorderSize = 0;
+            this.btnnuevaventa.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Pink;
+            this.btnnuevaventa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnnuevaventa.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnnuevaventa.Image = ((System.Drawing.Image)(resources.GetObject("btnnuevaventa.Image")));
+            this.btnnuevaventa.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnnuevaventa.Location = new System.Drawing.Point(3, 170);
+            this.btnnuevaventa.Name = "btnnuevaventa";
+            this.btnnuevaventa.Size = new System.Drawing.Size(214, 32);
+            this.btnnuevaventa.TabIndex = 0;
+            this.btnnuevaventa.Text = " Venta";
+            this.btnnuevaventa.UseVisualStyleBackColor = false;
+            this.btnnuevaventa.Click += new System.EventHandler(this.btnnuevaventa_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(33, 22);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(158, 118);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 13;
+            this.pictureBox1.TabStop = false;
+            // 
+            // panelcontenedor
+            // 
+            this.panelcontenedor.BackColor = System.Drawing.Color.LavenderBlush;
+            this.panelcontenedor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelcontenedor.Location = new System.Drawing.Point(220, 38);
+            this.panelcontenedor.Name = "panelcontenedor";
+            this.panelcontenedor.Size = new System.Drawing.Size(1080, 612);
+            this.panelcontenedor.TabIndex = 2;
+            this.panelcontenedor.Paint += new System.Windows.Forms.PaintEventHandler(this.panelcontenedor_Paint);
+            // 
+            // botonsito1
+            // 
+            this.botonsito1.AutoSize = true;
+            this.botonsito1.Location = new System.Drawing.Point(45, 3);
+            this.botonsito1.MinimumSize = new System.Drawing.Size(45, 22);
+            this.botonsito1.Name = "botonsito1";
+            this.botonsito1.OffBackColor = System.Drawing.Color.Pink;
+            this.botonsito1.OffToggleColor = System.Drawing.Color.HotPink;
+            this.botonsito1.OnBackColor = System.Drawing.Color.PaleVioletRed;
+            this.botonsito1.OnToggleColor = System.Drawing.Color.LavenderBlush;
+            this.botonsito1.Size = new System.Drawing.Size(45, 22);
+            this.botonsito1.TabIndex = 0;
+            this.botonsito1.UseVisualStyleBackColor = true;
+            this.botonsito1.CheckedChanged += new System.EventHandler(this.botonsito1_CheckedChanged);
+            // 
+            // Menu
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1300, 650);
+            this.Controls.Add(this.panelcontenedor);
+            this.Controls.Add(this.Menuvertical);
+            this.Controls.Add(this.barratitulo);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Name = "Menu";
+            this.Text = "Menu";
+            this.barratitulo.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.btnrestaurar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnmaximizar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnminimizar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btncerrar)).EndInit();
+            this.Menuvertical.ResumeLayout(false);
+            this.pservicios.ResumeLayout(false);
+            this.pservicios.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Panel barratitulo;
+        private System.Windows.Forms.Panel Menuvertical;
+        private System.Windows.Forms.Panel panelcontenedor;
+        private System.Windows.Forms.PictureBox btncerrar;
+        private System.Windows.Forms.PictureBox btnminimizar;
+        private System.Windows.Forms.PictureBox btnmaximizar;
+        private System.Windows.Forms.PictureBox btnrestaurar;
+        private System.Windows.Forms.Button btnnuevaventa;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button btnproductos;
+        private System.Windows.Forms.Button tbninventario;
+        private System.Windows.Forms.Button btncerrarsesion;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Button button1;
+        private botonsito botonsito1;
+        private System.Windows.Forms.Panel pservicios;
+        private System.Windows.Forms.PictureBox pictureBox3;
+        private System.Windows.Forms.PictureBox pictureBox2;
+    }
+}
