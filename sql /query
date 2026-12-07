@@ -1,0 +1,134 @@
+-- CREANDO BASE DE DATOS DE ABARROTERIA SIMPLE ( PROYECTO-PROGRAMACION II)
+
+IF NOT EXISTS ( SELECT 1 FROM sys.databases WHERE name= N'Abarroteria')
+
+CREATE DATABASE Abarroteria
+GO
+
+USE Abarroteria
+GO
+
+
+---rompiendo relaciones 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[FK001categoria]') AND type in (N'F'))
+
+ALTER TABLE Producto DROP CONSTRAINT FK001categoria
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[FK001producto]') AND type in (N'F'))
+
+ALTER TABLE Inventario DROP CONSTRAINT FK001producto
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[FK001tiket]') AND type in (N'F'))
+
+ALTER TABLE Detallestiket DROP CONSTRAINT FK001tiket
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[FK002producto]') AND type in (N'F'))
+
+ALTER TABLE Detallestiket DROP CONSTRAINT FK002producto
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[FK001cliente]') AND type in (N'F'))
+
+ALTER TABLE Tiket DROP CONSTRAINT FK001cliente
+
+--creando tablas 
+
+IF EXISTS ( SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[Producto]') AND type in (N'U'))
+DROP TABLE [dbo].[Producto]
+
+CREATE TABLE Producto (
+id_producto INT IDENTITY (1,1) PRIMARY KEY,
+descrpcion VARCHAR (100) NOT NULL, 
+id_categoria INT NOT NULL, 
+precio DECIMAL (5,2) NOT NULL
+)
+GO 
+
+IF EXISTS ( SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[Cliente]') AND type in (N'U'))
+DROP TABLE [dbo].[Cliente]
+
+CREATE TABLE Cliente (
+id_cliente INT IDENTITY (1,1) PRIMARY KEY,
+nombre VARCHAR (100) NOT NULL, 
+apellido VARCHAR (100) NOT NULL
+)
+GO 
+
+IF EXISTS ( SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[Inventario]') AND type in (N'U'))
+DROP TABLE [dbo].[Inventario]
+
+CREATE TABLE Inventario (
+id_inventario INT IDENTITY (1,1) PRIMARY KEY,
+existencia INT  NOT NULL, 
+id_producto INT NOT NULL, 
+)
+GO 
+
+IF EXISTS ( SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[Categoria]') AND type in (N'U'))
+DROP TABLE [dbo].[Categoria]
+
+CREATE TABLE Categoria (
+id_categoria INT IDENTITY (1,1) PRIMARY KEY,
+descripcionc VARCHAR (100) NOT NULL, 
+)
+GO
+
+IF EXISTS ( SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[Tiket]') AND type in (N'U'))
+DROP TABLE [dbo].[Tiket]
+
+CREATE TABLE Tiket (
+id_tiket INT IDENTITY (1,1) PRIMARY KEY,
+fecha DATETIME NOT NULL DEFAULT  GETDATE(),
+id_cliente INT NOT NULl,
+total DECIMAL (10,2)
+)
+GO 
+
+IF EXISTS ( SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID 
+(N'[dbo].[Detallestiket]') AND type in (N'U'))
+DROP TABLE [dbo].[Detallestiket]
+
+CREATE TABLE Detallestiket (
+id_detallestiket INT IDENTITY (1,1) PRIMARY KEY,
+ id_tiket INT NOT NULL, 
+ id_producto INT NOT NULL, 
+ precio_unitario DECIMAL (5,2) NOT NULL,
+ cantidad INT NOT NULL, 
+ subtotal DECIMAL (10,2) NOT NULL
+ )
+GO 
+
+--rompiendo relaciones 
+
+ALTER TABLE Producto
+WITH CHECK ADD CONSTRAINT FK001categoria
+FOREIGN KEY (id_categoria) REFERENCES Categoria
+
+ALTER TABLE Inventario 
+WITH CHECK ADD CONSTRAINT FK001producto
+FOREIGN KEY (id_producto) REFERENCES Producto
+
+ALTER TABLE Detallestiket
+WITH CHECK ADD CONSTRAINT FK001tiket
+FOREIGN KEY (id_tiket) REFERENCES Tiket
+
+ALTER TABLE Detallestiket
+WITH CHECK ADD CONSTRAINT FK002producto
+FOREIGN KEY (id_producto) REFERENCES Producto
+
+ALTER TABLE Tiket
+WITH CHECK ADD CONSTRAINT FK001cliente
+FOREIGN KEY (id_cliente) REFERENCES Cliente
+
+
+
+
