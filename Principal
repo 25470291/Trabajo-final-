@@ -1,0 +1,274 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+
+namespace proyectoavancefina
+{
+    public partial class Principal : Form
+    {
+        //objeto de la clase Venta
+        Venta objV = new Venta();
+
+        double total;
+
+        private Pago formcobrar = null;
+        //CONEXION A LA BASE DE DATOS 
+        string connectionString = "Server=(localdb)\\MSSQLLocalDB;Database=Abarroteria;Trusted_Connection=True;";
+
+        public Principal()
+        {
+            InitializeComponent();
+        }
+        //esto me permite hacer la consulta donde se muestre la categoria y se muestre en el combobox
+        private void CargarCategoria()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "SELECT descripcionc, id_categoria FROM Categoria";
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                cmbcategorias.DisplayMember = "descripcionc";
+                cmbcategorias.ValueMember = "id_categoria";
+                cmbcategorias.DataSource = dt;
+
+            }
+        }
+        //cargar porductos me permite que se filtre los productos por medio de la categoria 
+        private void CargarProductos(int id_categoria)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = @"SELECT id_producto,descrpcion FROM Producto WHERE id_categoria = @id_categoria";
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                da.SelectCommand.Parameters.AddWithValue("@id_categoria", id_categoria);
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                cmbproductos.DisplayMember = "descrpcion";
+                cmbproductos.ValueMember = "id_producto";
+                cmbproductos.DataSource = dt;
+            }
+
+        }
+        //este filtra precios de producto donde coincida la categoria el prodcuto 
+        private double FiltrarPrecios(int id_producto, int id_categoria)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = @"SELECT precio FROM Producto WHERE id_producto = @id_producto AND id_categoria =@id_categoria";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@id_producto", id_producto);
+                cmd.Parameters.AddWithValue("@id_categoria", id_categoria);
+
+                //conexion 
+                conn.Open();
+                object resultado = cmd.ExecuteScalar();
+                double precio = resultado != null ? Convert.ToDouble(resultado) : 0;
+
+                lbprecio.Text = "$" + precio.ToString(); //devuelve un valor 
+                return precio;
+            }
+        }
+
+        private void EnterBotonActual()
+        {
+            bool Condatos = dgvregistro.Rows.Count > 0; //tiene que haber datos en el datagrid
+            btnpago.Enabled = Condatos; //si hay datos en el datagrid se habilita el boton de pago
+
+            this.AcceptButton = Condatos ? btnpago : btnregistrar; //if else sino hace una cosa hace otra 
+        }
+
+        //-------------------------PANEL DE TITULO-----------------------
+
+        private void btnminimizar_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btncerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnmaximizar_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
+            btnmaximizar.Visible = false;
+            btnrestaurar.Visible = true;
+        }
+
+        private void btnrestaurar_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+
+        }
+        private void btnrestaurar_Click_1(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Normal;
+            btnrestaurar.Visible = false;
+            btnmaximizar.Visible = true;
+        }
+        //boton de pagar primero verifica si hay algo, en caso de que no muestra mensaje 
+        private void btnpago_Click(object sender, EventArgs e)
+        {
+            if (dgvregistro.Rows.Count == 0)
+            {
+                MessageBox.Show("No hay productos en la venta.", "Tiendita",
+            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cmbproductos.Focus();
+                return;
+            }
+            if (formcobrar == null || formcobrar.IsDisposed)
+            {
+                formcobrar = new Pago(total);
+                formcobrar.Show();
+            }
+            else
+            {
+                formcobrar.BringToFront();
+            }
+        }
+        //lo que aparece cuando se abre el principal
+        //como la fecha, la hora, quien a iniciado sesion para que este todo limpio
+        
+        private void Principal_Load(object sender, EventArgs e)
+        {
+            lblpuesto.Text = Sesion.puesto.ToUpper();
+            lblbienvenida.Text = "BIENVENID@: " + Sesion.nombre;
+            MostrarFecha();
+            MostrarHora();
+            CargarCategoria();
+            lbltotalneto.Text = "0.00";
+            Limpiar();
+
+            dgvregistro.AllowUserToAddRows = false;
+
+            dgvregistro.RowsAdded += dgvregistro_RowsAdded;
+            dgvregistro.RowsRemoved += dgvregistro_RowsRemoved;
+            txtcantidad.Enter += txtcantidad_Enter;
+            txtcantidad.Leave += txtcantidad_Leave;
+
+            EnterBotonActual();
+        }
+        private void MostrarFecha()
+        {
+            //metodo que muestra le fecha en el label
+            lblFecha.Text = DateTime.Now.ToShortDateString();
+        }
+        private void MostrarHora()
+        {
+            //metodo que muestra la hora en el label
+            lblHora.Text = DateTime.Now.ToShortTimeString();
+        }
+        private void Limpiar()
+        {
+            cmbproductos.Text = "Seleccione un producto";
+            txtcantidad.Clear();
+            lbprecio.Text = "0.00";
+        }
+
+        private void cmbcategorias_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbcategorias.SelectedValue is int id_categoria)
+                CargarProductos(id_categoria);
+        }
+
+        private void cmbproductos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbproductos.SelectedValue is int id_producto && cmbcategorias.SelectedValue is int id_categoria)
+            {
+                objV.Precio = FiltrarPrecios(id_producto, id_categoria);
+                lbprecio.Text = "$" + objV.Precio.ToString("F2");
+            }
+            else
+            {
+                lbprecio.Text = "";
+            }
+        }
+
+        private void btnregistrar_Click(object sender, EventArgs e)
+        {
+            if (cmbproductos.SelectedValue == null ||
+        !int.TryParse(txtcantidad.Text, out int cantidad) || cantidad <= 0)
+            {
+                MessageBox.Show("Selecciona un producto y escribe una cantidad válida.");
+                return;
+            }
+
+            //envia datos a la clase
+
+            objV.Producto = cmbproductos.Text;
+            objV.Cantidad = cantidad;
+
+            // imprime los resultados 
+
+            dgvregistro.Rows.Add(
+                cmbcategorias.Text,
+                objV.Producto,
+                objV.Cantidad,
+                objV.Precio,
+                objV.CalcularSubtotal(),
+                objV.CalcularDescuento(),
+                objV.CalcularNeto()
+                );
+
+            //suma de los productos 
+            total += objV.CalcularNeto();
+
+            //imprimir total 
+            lbltotalneto.Text = total.ToString("C");
+            Limpiar();
+        }
+
+
+        private void dgvregistro_RowsRemoved(object sender, DataGridViewRowsRemovedEventArgs e)
+        {
+            EnterBotonActual();
+        }
+
+        private void dgvregistro_RowsAdded(object sender, DataGridViewRowsAddedEventArgs e)
+        {
+            EnterBotonActual();
+        }
+
+        private void txtcantidad_Enter(object sender, EventArgs e)
+        {
+            this.AcceptButton = btnregistrar; //enter agrega el producto
+        }
+
+        private void txtcantidad_Leave(object sender, EventArgs e)
+        {
+            EnterBotonActual();
+        }
+        //cancelando la compra 
+
+        private void butncancel_Click(object sender, EventArgs e)
+        {
+            if (dgvregistro.Rows.Count == 0) return;
+            DialogResult resultado = MessageBox.Show("¿Seguro que quieres cancelar la venta?", "Tiendita",
+        MessageBoxButtons.YesNo,
+        MessageBoxIcon.Question);
+
+            if (resultado != DialogResult.Yes) return;
+
+            if (formcobrar != null && !formcobrar.IsDisposed)
+                formcobrar.Close();
+
+            dgvregistro.Rows.Clear();
+            total = 0;
+            lbltotalneto.Text = total.ToString("C");
+            Limpiar();
+            EnterBotonActual();
+            cmbproductos.Focus();
+
+        }
+
+        private void txtcantidad_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
