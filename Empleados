@@ -1,0 +1,206 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace proyectoavancefina
+{
+    public partial class empleados : Form
+    {
+        int idEmpleadoSel = 0;
+        string connectionString = "Server=(localdb)\\MSSQLLocalDB;Database=Abarroteria;Trusted_Connection=True;";
+
+        public empleados()
+        {
+            InitializeComponent();
+            CargarDatos();
+
+        }
+        private void LimpiarEmpleado()
+        {
+            txtnombre.Clear();
+            txtcontrasena.Clear();
+            cmbpuesto.SelectedIndex = -1;
+            idEmpleadoSel = 0;
+        }
+        //-------------------------MENU PANEL-----------------------------------
+        private void btncerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnmaximizar_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
+            btnmaximizar.Visible = false;
+            btnrestaurar.Visible = true;
+        }
+
+        private void btnminimizar_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnrestaurar_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+        }
+        private void btnrestaurar_Click_1(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Normal;
+            btnrestaurar.Visible = false;
+            btnmaximizar.Visible = true;
+        }
+
+        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
+        private extern static void ReleaseCapture();
+        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
+        private extern static void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
+        //-----------------------------DATAGRIDVIEW-------------------------------------------
+        private void CargarDatos()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+
+                string query = "SELECT id_empleado, nombre, puesto FROM Empleados";
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvempleados.DataSource = dt;
+            }
+        }
+
+        //lo que se meustra 
+        private void Inventario_Load(object sender, EventArgs e)
+        {
+
+            dgvempleados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvempleados.Columns["id_empleado"].FillWeight = 15;
+            dgvempleados.Columns["nombre"].FillWeight = 40;
+            dgvempleados.Columns["puesto"].FillWeight = 60;
+        }
+        //-----------------------INSERT EMPLEADOS------------------------------------
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtnombre.Text) ||
+        string.IsNullOrWhiteSpace(txtcontrasena.Text) ||
+        cmbpuesto.SelectedIndex == -1)
+            {
+                MessageBox.Show("Ingresa el nombre,puesto y contraseña", "Campos vacíos",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "INSERT INTO Empleados(nombre, puesto, contrasena) " +
+                               "VALUES (@nombre, @puesto, @contrasena)";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@nombre", txtnombre.Text.Trim());
+                cmd.Parameters.AddWithValue("@puesto", cmbpuesto.Text);
+                cmd.Parameters.AddWithValue("@contrasena", txtcontrasena.Text);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            MessageBox.Show("Se agrego correctamente.", "Completado",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            CargarDatos();
+            LimpiarEmpleado();
+        }
+        //-----------------------------ACTUALIZAR EMPLEADO----------------------------------
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (idEmpleadoSel == 0)
+            {
+                MessageBox.Show("Selecciona un empleado porfavor", "Vacío",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtnombre.Text) || cmbpuesto.SelectedIndex == -1)
+            {
+                MessageBox.Show("Ingrese nombre y puesto", "Campos obligatorios",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "UPDATE Empleados SET nombre=@nombre, puesto=@puesto, contrasena=@contrasena " +
+                               "WHERE id_empleado=@id";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@nombre", txtnombre.Text.Trim());
+                cmd.Parameters.AddWithValue("@puesto", cmbpuesto.Text);
+                cmd.Parameters.AddWithValue("@contrasena", txtcontrasena.Text);
+                cmd.Parameters.AddWithValue("@id", idEmpleadoSel);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            MessageBox.Show("Se actualizo correctamente", "Completado",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            CargarDatos();
+            LimpiarEmpleado();
+        }
+        //---------------------------ELIMINANDO EMPLEADOS--------------------
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (idEmpleadoSel == 0)
+            {
+                MessageBox.Show("Selecciona un empleado ", "Vacío",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult r = MessageBox.Show("¿Seguro que deseas eliminar este empleado?",
+                "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (r != DialogResult.Yes) return;
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd = new SqlCommand(
+                        "DELETE FROM Empleados WHERE id_empleado = @id", conn);
+                    cmd.Parameters.AddWithValue("@id", idEmpleadoSel);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                MessageBox.Show("Se elimino correctamente.", "Completado",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CargarDatos();
+                LimpiarEmpleado();
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("No se puede eliminar",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvempleados_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow fila = dgvempleados.Rows[e.RowIndex];
+            idEmpleadoSel = Convert.ToInt32(fila.Cells["id_empleado"].Value);
+            txtnombre.Text = fila.Cells["nombre"].Value.ToString();
+            cmbpuesto.Text = fila.Cells["puesto"].Value.ToString();
+            txtcontrasena.Clear();
+        }
+
+        private void barratitulo_MouseDown(object sender, MouseEventArgs e)
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, 0x112, 0xf012, 0);
+        }
+    }
+}
