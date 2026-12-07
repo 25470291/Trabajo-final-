@@ -1,0 +1,142 @@
+USE Abarroteria
+GO
+
+--insertando datos de categorias
+ INSERT INTO Categoria (descripcionc)
+ VALUES ('Abarrotes'),
+        ('Limpieza'),
+        ('Papeleria'),
+        ('Higiene Personal'),
+        ('Bebidas'),
+        ('Frutas y Verduras'),
+        ('Harinas'),
+        ('Botanas'),
+        ('Enlatados'),
+        ('Lacteos')
+GO
+        SELECT * FROM Categoria; 
+        GO 
+
+--insertando datos de productos 1
+
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Alimento para bebé',1,28.50),
+       ('Alimento para mascotas',1,45.90),
+       ('Azúcar',1,32.50),
+       ('Café',1,68.90),
+       ('Cereales',1,52.50),
+       ('Sal',1,15.00),
+       ('Mayonesa',1,38.50),
+       ('Mermelada',1,32.90),
+       ('Miel',1,65.00),
+       ('Té',1,65.00),
+       ('Vinagre',1,18.90),
+       ('Huevo',1,54.00),
+       ('Pasta',1,12.50),
+       ('Arroz',1,25.90),
+       ('Cátsup',1,29.50)
+       GO
+
+       --SELECT * FROM Producto WHERE id_categoria = 1
+       --UPDATE Producto SET precio = 32.90 WHERE descrpcion = 'Mermelada';
+
+--insertando datos de productos 2
+
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Cloro',2,18.50),
+       ('Detergente',2,42.90),
+       ('Escoba',2,65.00),
+       ('Matamoscas',2,15.00),
+       ('Recogedor',2,28.50)
+       GO
+
+--insertando datos de productos 3
+
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Hojas',3,85.00),
+       ('Lápices',3,8.50),
+       ('Colores',3,42.90),
+       ('Libretas',3,35.00)
+       GO
+
+--insertando datos de productos 4
+
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Toallas Femeninas',4,38.50),
+       ('Papel higiénico',4,42.90),
+       ('TCrema para afeitar',4,48.50),
+       ('Cepillo de dientes',4,25.00),
+       ('Champú',4,52.90),
+       ('Cotonetes',4,18.50),
+       ('Rastrillos',4,32.90),
+       ('Desodorante',4,45.00),
+       ('Jabones corporales',4,22.50),
+       ('Pasta de dientes',4,35.90)
+       GO
+
+       --insertando datos de productos 5
+
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Energizantes',5,35.00),
+       ('Refrescos',5,25.00),
+       ('Agua mineral',5,18.50),
+       ('Jarabes',5,48.90),
+       ('Jugos',5,19.50)
+       GO
+
+       --insertando datos de productos 6
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Aguacate',6,48.50),
+       ('Ajo',6,12.00),
+       ('Cebolla',6,25.90),
+       ('Chile',6,32.50),
+       ('Jitomate',6,28.50),
+       ('Papas',6,29.90),
+       ('Limones',6,24.50),
+       ('Manzanas',6,45.90),
+       ('Naranjas',6,28.50),
+       ('Plátanos',6,19.50)
+       GO
+
+        --insertando datos de productos 7
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Tortillas de harina',7,28.50),
+       ('Galletas dulces',7,22.90),
+       ('Pan de caja',7,46.00)
+       GO
+
+        --insertando datos de productos 8
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Papas Sabritas',8,22.50),
+       ('Palomitas',8,18.90),
+       ('Frituras de maíz',8,19.50),
+       ('Cacahuates',8,25.00),
+       ('Botanas saladas',8,20.50)
+       GO
+
+       --insertando datos de productos 9
+              
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Yogurt',9,18.50),
+       ('Leche deslactosada',9,29.90),
+       ('Media crema',9,19.50),
+       ('Mantequilla',9,32.90),
+       ('Queso',9,48.50)
+       GO
+
+        --insertando datos de productos 10
+INSERT INTO Producto (descrpcion,id_categoria,precio)
+VALUES ('Chicharos',10,16.50),
+       ('Frijoles',10,22.90),
+       ('Atún en agua',10,21.50),
+       ('Sopa',10,14.50),
+       ('Chiles',10,19.90)
+       GO
+
+       SELECT * FROM Producto
+       
+       --SELECT * FROM Categoria
+
+       SELECT COUNT(*) AS categorias FROM Categoria;
+SELECT COUNT(*) AS productos  FROM Producto;
+       
