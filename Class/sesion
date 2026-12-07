@@ -1,0 +1,14 @@
+namespace proyectoavancefina
+{
+    internal class Sesion
+    {
+        public static int id_empleado;
+        public static string nombre;
+        public static string puesto;
+    }
+}
+//sesion es una clase donde tiene atributos declarados de manera estatica, esto quiere decir que 
+//que no pertenece a ningun objeto, pertence a la clase
+
+//hay muchos formularios 
+//quiero que sepan quien inicio sesion (login) guarda los datos 
