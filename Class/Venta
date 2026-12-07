@@ -1,0 +1,57 @@
+namespace proyectoavancefina
+{
+    //guarda los datos de una venta como producto,precio y cantidad en un objeto que se usa en otro forms
+    class Venta
+    {
+        private double _Precio;
+        private int _Cantidad;
+
+        private string _Producto;
+
+        //propiedades 
+        //get : devuelve el valor guardado
+        //set: guarda un valor nuevo 
+        public double Precio
+        {
+            get { return _Precio; }
+            set { _Precio = value; }
+        }
+
+        public int Cantidad
+        {
+            get { return _Cantidad; }
+            set { _Cantidad = value; }
+        }
+        public string Producto
+        {
+            get { return _Producto; }
+            set { _Producto = value; }
+        }
+
+        //calcular el subtotal precio sin descuento
+
+        public double CalcularSubtotal()
+        {
+            return Precio * Cantidad;
+        }
+
+        //descuento 
+
+        public double CalcularDescuento()
+        {
+            double subtotal = CalcularSubtotal();
+
+            if (subtotal <= 300) return 5.0 / 100 * subtotal;
+            else if (subtotal > 300 && subtotal <= 500) return 10.00 / 100 * subtotal;
+            else return 12.5 / 100 * subtotal;
+        }
+        //metodo donde se calcula el neto que no es mas que la diferencia entre el subtotal quitandole el descuento aplicado 
+        public double CalcularNeto()
+        {
+            return CalcularSubtotal() - CalcularDescuento();
+
+        }
+
+
+    }
+}
