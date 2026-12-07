@@ -1,0 +1,328 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+
+namespace proyectoavancefina
+{
+    public partial class Catalogos_Productos : Form
+    {
+        string connectionString = "Server=(localdb)\\MSSQLLocalDB;Database=Abarroteria;Trusted_Connection=True;";
+        int idSeleccionado = 0;
+
+        public Catalogos_Productos()
+        {
+            InitializeComponent();
+            CargarCategorias();
+            CargarDatos();
+        }
+        //conecto las categorias de la base de datos y las muestro en el combo box 
+
+        private void CargarCategorias()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlDataAdapter da = new SqlDataAdapter("SELECT descripcionc, id_categoria FROM Categoria", conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                cmbCategoria.DataSource = dt;
+                cmbCategoria.DisplayMember = "descripcionc";
+                cmbCategoria.ValueMember = "id_categoria";
+            }
+        }
+        //cargo los datos de la base de datos con un select y las muestros en el datagridview 
+
+        private void CargarDatos()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+
+                string query = "SELECT * FROM Producto";
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvusuarios.DataSource = dt;
+            }
+        }
+        //--------------------------------MENU-----------------------------
+
+        private void btncerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+
+        }
+
+        private void btnrestaurar_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+
+        }
+
+        private void btnmaximizar_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
+            btnmaximizar.Visible = false;
+            btnrestaurar.Visible = true;
+        }
+        private void btnrestaurar_Click_1(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Normal;
+            btnrestaurar.Visible = false;
+            btnmaximizar.Visible = true;
+        }
+
+        private void Catalogos_Productos_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
+        private extern static void ReleaseCapture();
+        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
+        private extern static void SendMessage(System.IntPtr hWnd, int wMsg, int wParam, int lParam);
+        //----------------------INSERT PRODUCTOS--------------------------------------
+
+
+        private void btnagregar_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+
+                //evita que ponga precios invalidos 
+                if (!decimal.TryParse(txtprice.Text, out decimal precio))
+                {
+                    MessageBox.Show("Precio inválido");
+                    return;
+                }
+
+                if (cmbCategoria.SelectedIndex == -1)
+                {
+                    MessageBox.Show("Selecciona una categoría");
+                    return;
+                }
+
+                string query = "INSERT INTO Producto(descrpcion, id_categoria, precio) VALUES (@descrpcion,@id_categoria, @precio)";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@descrpcion", txtname.Text);
+                cmd.Parameters.AddWithValue("@id_categoria", cmbCategoria.SelectedValue);
+                cmd.Parameters.AddWithValue("@precio", precio);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+            }
+            CargarDatos();
+            LimpiarCampos();
+        }
+        //------------------------LIMPIAR CAMPOS------------------------------
+        private void LimpiarCampos()
+        {
+            txtname.Clear();
+            txtprice.Clear();
+            idSeleccionado = 0;
+            cmbCategoria.SelectedIndex = -1;
+        }
+        //--------------------UPDATE PRODUCTOS-----------------------------------
+
+
+        private void btnactualizar_Click(object sender, EventArgs e)
+        {
+            if (!decimal.TryParse(txtprice.Text, out decimal precio))
+            {
+                MessageBox.Show("Precio inválido");
+                return;
+            }
+
+            if (cmbCategoria.SelectedIndex == -1)
+            {
+                MessageBox.Show("Selecciona una categoría");
+                return;
+            }
+
+            if (idSeleccionado == 0)
+                return;
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "UPDATE Producto SET descrpcion=@descrpcion, id_categoria=@id_categoria, precio =@precio WHERE id_producto=@id_producto";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@descrpcion", txtname.Text);
+                cmd.Parameters.AddWithValue("@id_categoria", cmbCategoria.SelectedValue);
+                cmd.Parameters.AddWithValue("@precio", precio);
+                cmd.Parameters.AddWithValue("@id_producto", idSeleccionado);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+            }
+            CargarDatos();
+            LimpiarCampos();
+        }
+        //---------------------DELETE PRODUCTOS-------------------------------------
+
+
+        private void btneliminar_Click(object sender, EventArgs e)
+        {
+            if (idSeleccionado == 0)
+                return;
+            DialogResult r = MessageBox.Show("¿Quiere eliminar este producto?",
+                                     "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (r != DialogResult.Yes) return;
+
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "DELETE FROM Producto WHERE id_producto=@id_producto";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@id_producto", idSeleccionado);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+            }
+            CargarDatos();
+            LimpiarCampos();
+        }
+        //--------------------------DATAGRIDVIEW-----------------------------------------
+
+        private void dgvusuarios_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dgvusuarios.Rows[e.RowIndex];
+                idSeleccionado = Convert.ToInt32(fila.Cells["id_producto"].Value);
+                txtname.Text = fila.Cells["descrpcion"].Value.ToString();
+                txtprice.Text = fila.Cells["precio"].Value.ToString();
+                cmbCategoria.SelectedValue = fila.Cells["id_categoria"].Value;
+            }
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbCategoria_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+        //----------------------INSERT CATEGORIAS--------------------------------------
+
+
+        private void btnagregarc_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtcategoriasc.Text))
+            {
+                MessageBox.Show("La descripción no puede estar vacía.", "Campo vacío",
+           MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtcategoriasc.Focus();
+                return;
+            }
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "INSERT INTO Categoria(descripcionc) VALUES (@descripcionc)";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@descripcionc", txtcategoriasc.Text.Trim());
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                MessageBox.Show("categoria agrega correctamente", "Insertado correctamente",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
+            txtcategoriasc.Clear();
+        }
+        //---------------------DELETE CATEGORIAS-----------------------------------
+
+
+        private void btneliminarc_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtcategoriasc.Text))
+            {
+                MessageBox.Show("Escribe la descripción de la categoría a eliminar.", "Campo requerido",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtcategoriasc.Focus();
+                return;
+            }
+
+            DialogResult r = MessageBox.Show("¿Seguro que deseas eliminar esta categoría?",
+        "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (r != DialogResult.Yes) return;
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    string query = "DELETE FROM Categoria WHERE descripcionc = @descripcionc " +
+                                   "AND NOT EXISTS (SELECT 1 FROM Producto WHERE Producto.id_categoria = Categoria.id_categoria)";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@descripcionc", txtcategoriasc.Text.Trim());
+
+                    conn.Open();
+                    int filas = cmd.ExecuteNonQuery();
+
+                    if (filas == 0)
+                        MessageBox.Show("No se eliminó: no existe esa categoría o tiene productos.", "Sin cambios",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    else
+                    {
+                        MessageBox.Show("Categoría eliminada correctamente.", "Éxito",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        txtcategoriasc.Clear();
+                    }
+                }
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("No se puede eliminar: la categoría tiene productos asociados.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        //--------------------UPDATE CATEGORIAS-----------------------------------
+
+
+        private void btnactualizarc_Click(object sender, EventArgs e)
+        {
+            if (cmbCategoria.SelectedIndex == -1)
+            {
+                MessageBox.Show("Selecciona una categoría.", "Sin selección",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtcategoriasc.Text))
+            {
+                MessageBox.Show("Escribe la nueva descripción.", "Campo requerido",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtcategoriasc.Focus();
+                return;
+            }
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "UPDATE Categoria SET descripcionc = @descripcionc WHERE id_categoria = @id_categoria";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@descripcionc", txtcategoriasc.Text.Trim());
+                cmd.Parameters.AddWithValue("@id_categoria", cmbCategoria.SelectedValue);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            MessageBox.Show("Categoría actualizada correctamente.", "Éxito",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            CargarCategorias();
+            txtcategoriasc.Clear();
+        }
+
+        private void barratitulo_MouseDown(object sender, MouseEventArgs e)
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, 0x112, 0xf012, 0);
+        }
+    }
+}
+
