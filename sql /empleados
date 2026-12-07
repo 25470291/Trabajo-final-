@@ -1,0 +1,36 @@
+
+USE Abarroteria
+GO
+
+INSERT INTO Empleados (nombre,apellido,puesto)
+VALUES 
+       ('Daniel','Méndez García', 'Administrador'),
+       ('Mariana','Torres Castillo', 'Subgerente'),
+       ('Fernanda','	Flores Jiménez', 'Contadora'),
+       ('Carlos','Flores Jiménez', 'Supervisora de ventas'),
+       ('Valeria','	Vargas Romero', 'Encargado de compras'),
+       ('Daniela','Navarro Reyes', 'Jefe de almacén'),
+       ('Andrea','	Ortiz Sánchez', 'Cajero'),
+       ('Camila','Rojas Medina', 'Vendedor'),
+       ('Miguel','Castillo Vega', 'Auxiliar de inventario'),
+       ('Fernando','Gutiérrez León', 'Repartidor'),
+       ('Luis','Delgado Campos', 'Auxiliar administrativo'),
+       ('Gabriel','Mendoza Ruiz', 'Encargada de recursos humanos'),
+       ('Natalia','Pacheco Aguilera', 'Supervisora de cajas'),
+       ('Paola','Salazar Fuentes', 'Auxiliar contable'),
+       ('Sebastián','Cabrera Núñez', 'Encargado de sucursal'),
+       ('Diego','Silva Contreras', 'Analista de ventas'),
+       ('Renata','Luna Espinoza', 'Encargada de devoluciones'),
+       ('Sofía','Valdez Carrillo', 'Cajera'),
+       ('José','Acosta Miranda', 'Jefe de almacén'),
+       ('Valeria','Campos Ibarra', 'Atención al cliente'),
+       ('Tom','Fuentes Serrano', 'Vendedor')
+       GO
+
+       SELECT * FROM Empleados
+
+       USE Abarroteria
+GO
+
+SELECT COUNT(*) AS categorias FROM Categoria;
+SELECT COUNT(*) AS productos  FROM Producto;
